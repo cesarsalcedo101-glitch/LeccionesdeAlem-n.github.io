@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alemán Esencial | Verbos en Presente (Präsens)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js for subtle sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Smooth transitions */
+        .tab-content {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Wheel pointer shadow */
+        .wheel-pointer {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+        }
+        /* Pulse animation for streak */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.35s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+
+    <!-- Header / Top Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-indigo-200">
+                    DE
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 leading-tight text-base sm:text-lg">Alemán Esencial</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">6 Verbos Clave en Präsens</p>
+                </div>
+            </div>
+
+            <!-- Stats / Streak -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors" title="Activar/Desactivar efectos de sonido">
+                    <svg id="soundOnIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <svg id="soundOffIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                </button>
+                <div id="streakBadge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-semibold text-sm">
+                    <span>🔥</span>
+                    <span id="streakCount">0</span>
+                    <span class="hidden sm:inline text-xs font-medium">racha</span>
+                </div>
+                <div id="scoreBadge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold text-sm">
+                    <span>⭐</span>
+                    <span id="totalPoints">0</span>
+                    <span class="hidden sm:inline text-xs font-medium">pts</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-1 sm:gap-2 overflow-x-auto pb-0">
+            <button onclick="switchTab('learn')" id="tab-learn" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 transition-colors whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                Aprender
+            </button>
+            <button onclick="switchTab('spinner')" id="tab-spinner" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Ruleta Interactiva
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+                Quiz al Azar
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Notification Banner (Replaces alert) -->
+        <div id="toastBanner" class="hidden fixed bottom-6 right-6 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm transition-all">
+            <span id="toastText">Mensaje</span>
+        </div>
+
+        <!-- SECTION 1: APRENDER -->
+        <section id="section-learn" class="tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Tablas de Conjugación (Präsens)</h2>
+                    <p class="text-slate-600 mt-1">Selecciona un verbo para explorar sus formas, escuchar su pronunciación en alemán y ver ejemplos prácticos.</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-medium text-slate-500 bg-white px-3 py-2 rounded-xl border border-slate-200 self-start sm:self-auto">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Regular
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 ml-2"></span> Irregular
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 ml-2"></span> Modal
+                </div>
+            </div>
+
+            <!-- Verb Selector Pills -->
+            <div id="verbSelector" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Active Verb Card -->
+            <div id="verbDetailCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: RULETA INTERACTIVA -->
+        <section id="section-spinner" class="tab-content hidden space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Ruleta de Conjugación</h2>
+                <p class="text-slate-600 mt-1.5">Gira la ruleta para obtener un verbo y un pronombre al azar. ¡Responde correctamente para sumar puntos y aumentar tu racha!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Wheel Column -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <div class="relative w-full max-w-[340px] aspect-square flex items-center justify-center">
+                        <!-- Top Pointer -->
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 wheel-pointer">
+                            <svg width="32" height="36" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 36L2 6C0.8 3.2 2.8 0 5.8 0H26.2C29.2 0 31.2 3.2 30 6L16 36Z" fill="#0f172a"/>
+                                <circle cx="16" cy="9" r="3.5" fill="#f8fafc"/>
+                            </svg>
+                        </div>
+                        <canvas id="wheelCanvas" class="w-full h-full rounded-full"></canvas>
+                        <!-- Center Cap -->
+                        <div class="absolute w-14 h-14 rounded-full bg-white shadow-md border-4 border-slate-800 flex items-center justify-center z-10 font-bold text-slate-800 text-xs">
+                            DE
+                        </div>
+                    </div>
+
+                    <button id="spinBtn" onclick="spinWheel()" class="mt-6 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        ¡Girar la Ruleta!
+                    </button>
+                </div>
+
+                <!-- Challenge Column -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm min-h-[380px] flex flex-col justify-center">
+                    <!-- Idle State -->
+                    <div id="spinnerIdleState" class="text-center space-y-4">
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto text-3xl">
+                            🎯
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">¿Listo para el reto?</h3>
+                        <p class="text-slate-500 text-sm max-w-sm mx-auto">Pulsa el botón <strong>¡Girar la Ruleta!</strong> para que el azar elija uno de los 6 verbos y un pronombre personal.</p>
+                    </div>
+
+                    <!-- Active Challenge State -->
+                    <div id="spinnerChallengeState" class="hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Reto Actual</span>
+                            <button onclick="speakCurrentSpinnerVerb()" class="text-xs font-medium text-slate-600 hover:text-indigo-600 flex items-center gap-1 bg-slate-100 hover:bg-indigo-50 px-2.5 py-1 rounded-lg transition-colors">
+                                <span>🔊</span> Escuchar infinitivo
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-center">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <p class="text-xs text-slate-500 font-medium uppercase">Pronombre</p>
+                                <p id="spinnerPronoun" class="text-2xl font-extrabold text-slate-900 mt-1">ich</p>
+                                <p id="spinnerPronounEs" class="text-xs text-slate-500 mt-0.5">(yo)</p>
+                            </div>
+                            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4">
+                                <p class="text-xs text-indigo-600 font-medium uppercase">Verbo</p>
+                                <p id="spinnerVerb" class="text-2xl font-extrabold text-indigo-900 mt-1">machen</p>
+                                <p id="spinnerVerbEs" class="text-xs text-indigo-600 mt-0.5">(hacer)</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode switcher inside spinner -->
+                        <div class="space-y-3">
+                            <label for="spinnerAnswerInput" class="block text-sm font-semibold text-slate-700">
+                                Escribe la conjugación correcta (solo el verbo):
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="text" id="spinnerAnswerInput" autocomplete="off" placeholder="Ej: mache" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-base font-medium" onkeydown="if(event.key==='Enter') checkSpinnerAnswer()">
+                                <button onclick="checkSpinnerAnswer()" id="spinnerCheckBtn" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold transition-colors">
+                                    Comprobar
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between pt-1">
+                                <button onclick="revealSpinnerAnswer()" class="text-xs font-medium text-slate-500 hover:text-indigo-600 underline">
+                                    No la sé, mostrar respuesta
+                                </button>
+                                <span class="text-xs text-slate-400">Pulsa Enter para comprobar</span>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div id="spinnerFeedback" class="hidden p-4 rounded-xl border text-sm">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: QUIZ AL AZAR -->
+        <section id="section-quiz" class="tab-content hidden space-y-6">
+            <!-- Quiz Setup -->
+            <div id="quizSetup" class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-100 to-blue-100 text-indigo-600 flex items-center justify-center mx-auto text-3xl">
+                    📝
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Quiz al Azar</h2>
+                    <p class="text-slate-600 mt-1.5 text-sm">Pon a prueba tu memoria con preguntas mezcladas de opción múltiple, completar frases y escritura directa.</p>
+                </div>
+
+                <div class="space-y-3 text-left">
+                    <label class="block text-sm font-semibold text-slate-700 text-center">¿Cuántas preguntas quieres responder?</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="selectQuizLength(5)" id="qlen-5" class="qlen-btn py-3 rounded-xl border-2 border-slate-200 font-bold text-slate-700 hover:border-indigo-400 transition-all">5</button>
+                        <button onclick="selectQuizLength(10)" id="qlen-10" class="qlen-btn py-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 font-bold text-indigo-700 transition-all">10</button>
+                        <button onclick="selectQuizLength(15)" id="qlen-15" class="qlen-btn py-3 rounded-xl border-2 border-slate-200 font-bold text-slate-700 hover:border-indigo-400 transition-all">15</button>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition-all active:scale-95">
+                    Comenzar Examen
+                </button>
+            </div>
+
+            <!-- Active Quiz -->
+            <div id="quizActive" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="bg-slate-100 h-2 w-full">
+                    <div id="quizProgressBar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between text-sm">
+                        <span id="quizCounter" class="font-bold text-slate-500">Pregunta 1 de 10</span>
+                        <span id="quizTypeBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Opción múltiple</span>
+                    </div>
+
+                    <div id="quizQuestionContainer" class="space-y-2">
+                        <h3 id="quizPrompt" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">...</h3>
+                        <p id="quizHint" class="text-sm text-slate-500">...</p>
+                    </div>
+
+                    <!-- Options Area -->
+                    <div id="quizOptionsArea" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Text Input Area -->
+                    <div id="quizInputArea" class="hidden space-y-3">
+                        <div class="flex gap-2">
+                            <input type="text" id="quizTextInput" autocomplete="off" placeholder="Escribe la conjugación aquí..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base font-medium" onkeydown="if(event.key==='Enter') submitQuizTextAnswer()">
+                            <button onclick="submitQuizTextAnswer()" id="quizTextSubmitBtn" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold transition-colors">
+                                Responder
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Immediate Feedback -->
+                    <div id="quizFeedback" class="hidden p-4 rounded-xl border text-sm flex items-start justify-between gap-4">
+                        <div id="quizFeedbackText"></div>
+                        <button onclick="speakQuizCorrect()" class="shrink-0 p-2 rounded-lg bg-white/80 hover:bg-white border border-current/20 text-xs font-semibold" title="Escuchar pronunciación">
+                            🔊
+                        </button>
+                    </div>
+
+                    <!-- Next Button -->
+                    <div class="flex justify-end pt-2">
+                        <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-colors">
+                            Siguiente Pregunta →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Summary -->
+            <div id="quizResults" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="text-center space-y-2">
+                    <div id="quizResultEmoji" class="text-5xl mb-2">🎉</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">¡Examen Completado!</h2>
+                    <p id="quizResultMessage" class="text-slate-600">Has hecho un gran trabajo practicando los verbos.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <p class="text-xs font-semibold text-slate-500 uppercase">Puntuación</p>
+                        <p id="quizScorePercent" class="text-2xl font-extrabold text-indigo-600 mt-1">100%</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                        <p class="text-xs font-semibold text-emerald-700 uppercase">Aciertos</p>
+                        <p id="quizCorrectCount" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+                        <p class="text-xs font-semibold text-rose-700 uppercase">Errores</p>
+                        <p id="quizWrongCount" class="text-2xl font-extrabold text-rose-700 mt-1">0</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider">Resumen de respuestas</h3>
+                    <div id="quizSummaryList" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden max-h-80 overflow-y-auto">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="resetQuiz()" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-colors">
+                        Intentar de nuevo
+                    </button>
+                    <button onclick="switchTab('learn')" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors">
+                        Repasar Tablas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-5 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
+            Alemán Esencial • Práctica interactiva de verbos en tiempo presente (<em>Präsens</em>) con síntesis de voz nativa (<code>de-DE</code>).
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DATA: 6 Essential German Verbs (Präsens)
+        // ==========================================
+        const PRONOUNS = [
+            { key: 'ich', label: 'ich', es: 'yo' },
+            { key: 'du', label: 'du', es: 'tú' },
+            { key: 'er', label: 'er / sie / es', es: 'él / ella / ello' },
+            { key: 'wir', label: 'wir', es: 'nosotros/as' },
+            { key: 'ihr', label: 'ihr', es: 'vosotros/as' },
+            { key: 'sie', label: 'sie / Sie', es: 'ellos/as / usted(es)' }
+        ];
+
+        const VERBS = [
+            {
+                id: 'machen',
+                infinitive: 'machen',
+                meaning: 'Hacer',
+                type: 'Regular',
+                typeColor: 'emerald',
+                note: 'Verbo regular clásico. Mantiene la raíz "mach-" en todas las personas y añade las terminaciones estándar (-e, -st, -t, -en, -t, -en).',
+                conjugations: {
+                    ich: 'mache',
+                    du: 'machst',
+                    er: 'macht',
+                    wir: 'machen',
+                    ihr: 'macht',
+                    sie: 'machen'
+                },
+                examples: [
+                    { de: 'Ich mache meine Hausaufgaben.', es: 'Yo hago mi tarea.', pronoun: 'ich' },
+                    { de: 'Was machst du am Wochenende?', es: '¿Qué haces el fin de semana?', pronoun: 'du' },
+                    { de: 'Wir machen eine Pause.', es: 'Nosotros hacemos una pausa.', pronoun: 'wir' }
+                ],
+                colorHex: '#10b981'
+            },
+            {
+                id: 'wollen',
+                infinitive: 'wollen',
+                meaning: 'Querer',
+                type: 'Modal',
+                typeColor: 'indigo',
+                note: 'Verbo modal irregular en singular: la vocal cambia de "o" a "i" (will) y la 1ª y 3ª persona del singular no llevan terminación (-e/-t).',
+                conjugations: {
+                    ich: 'will',
+                    du: 'willst',
+                    er: 'will',
+                    wir: 'wollen',
+                    ihr: 'wollt',
+                    sie: 'wollen'
+                },
+                examples: [
+                    { de: 'Ich will Deutsch lernen.', es: 'Yo quiero aprender alemán.', pronoun: 'ich' },
+                    { de: 'Er will einen Kaffee trinken.', es: 'Él quiere tomar un café.', pronoun: 'er' },
+                    { de: 'Wollt ihr mitkommen?', es: '¿Queréis venir con nosotros?', pronoun: 'ihr' }
+                ],
+                colorHex: '#6366f1'
+            },
+            {
+                id: 'brauchen',
+                infinitive: 'brauchen',
+                meaning: 'Necesitar',
+                type: 'Regular',
+                typeColor: 'emerald',
+                note: 'Sigue perfectamente la conjugación regular con la raíz "brauch-". Muy útil para pedir cosas o expresar necesidades.',
+                conjugations: {
+                    ich: 'brauche',
+                    du: 'brauchst',
+                    er: 'braucht',
+                    wir: 'brauchen',
+                    ihr: 'braucht',
+                    sie: 'brauchen'
+                },
+                examples: [
+                    { de: 'Ich brauche Hilfe.', es: 'Necesito ayuda.', pronoun: 'ich' },
+                    { de: 'Brauchst du einen Stift?', es: '¿Necesitas un bolígrafo?', pronoun: 'du' },
+                    { de: 'Sie brauchen mehr Zeit.', es: 'Ellos necesitan más tiempo.', pronoun: 'sie' }
+                ],
+                colorHex: '#14b8a6'
+            },
+            {
+                id: 'mögen',
+                infinitive: 'mögen',
+                meaning: 'Gustar',
+                type: 'Modal',
+                typeColor: 'indigo',
+                note: 'Verbo modal que en singular cambia su vocal a "a" (mag). Se usa principalmente para hablar de gustos por cosas o personas.',
+                conjugations: {
+                    ich: 'mag',
+                    du: 'magst',
+                    er: 'mag',
+                    wir: 'mögen',
+                    ihr: 'mögt',
+                    sie: 'mögen'
+                },
+                examples: [
+                    { de: 'Ich mag Schokolade.', es: 'Me gusta el chocolate.', pronoun: 'ich' },
+                    { de: 'Magst du Musik?', es: '¿Te gusta la música?', pronoun: 'du' },
+                    { de: 'Wir mögen diesen Film.', es: 'Nos gusta esta película.', pronoun: 'wir' }
+                ],
+                colorHex: '#8b5cf6'
+            },
+            {
+                id: 'können',
+                infinitive: 'können',
+                meaning: 'Poder',
+                type: 'Modal',
+                typeColor: 'indigo',
+                note: 'Verbo modal fundamental. En singular pierde la diéresis y cambia la "ö" por "a" (kann). En plural recupera la "ö".',
+                conjugations: {
+                    ich: 'kann',
+                    du: 'kannst',
+                    er: 'kann',
+                    wir: 'können',
+                    ihr: 'könnt',
+                    sie: 'können'
+                },
+                examples: [
+                    { de: 'Ich kann ein bisschen Deutsch sprechen.', es: 'Puedo hablar un poco de alemán.', pronoun: 'ich' },
+                    { de: 'Kannst du mir helfen?', es: '¿Puedes ayudarme?', pronoun: 'du' },
+                    { de: 'Sie kann sehr gut kochen.', es: 'Ella puede (sabe) cocinar muy bien.', pronoun: 'er' }
+                ],
+                colorHex: '#3b82f6'
+            },
+            {
+                id: 'haben',
+                infinitive: 'haben',
+                meaning: 'Tener',
+                type: 'Irregular',
+                typeColor: 'amber',
+                note: 'Verbo auxiliar irregular muy frecuente. Pierde la "b" en las formas "du hast" y "er/sie/es hat".',
+                conjugations: {
+                    ich: 'habe',
+                    du: 'hast',
+                    er: 'hat',
+                    wir: 'haben',
+                    ihr: 'habt',
+                    sie: 'haben'
+                },
+                examples: [
+                    { de: 'Ich habe eine Frage.', es: 'Tengo una pregunta.', pronoun: 'ich' },
+                    { de: 'Hast du Zeit?', es: '¿Tienes tiempo?', pronoun: 'du' },
+                    { de: 'Er hat ein neues Auto.', es: 'Él tiene un coche nuevo.', pronoun: 'er' }
+                ],
+                colorHex: '#f59e0b'
+            }
+        ];
+
+        // Global App State
+        let activeVerbId = 'machen';
+        let streak = 0;
+        let totalPoints = 0;
+        let soundEnabled = true;
+
+        // ==========================================
+        // AUDIO: SpeechSynthesis (de-DE) & Tone.js
+        // ==========================================
+        function speakGerman(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('Tu navegador no soporta síntesis de voz.');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'de-DE';
+            utterance.rate = 0.9; // Slightly slower for learners
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+            showToast(soundEnabled ? 'Sonidos activados' : 'Sonidos desactivados');
+        }
+
+        async function playSoundEffect(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                }
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.01, decay: 0.1, sustain: 0.05, release: 0.2 }
+                }).toDestination();
+                synth.volume.value = -10;
+
+                if (type === 'correct') {
+                    synth.triggerAttackRelease('C5', '0.1', Tone.now());
+                    synth.triggerAttackRelease('E5', '0.15', Tone.now() + 0.09);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease('E3', '0.15', Tone.now());
+                    synth.triggerAttackRelease('C3', '0.2', Tone.now() + 0.1);
+                } else if (type === 'tick') {
+                    synth.volume.value = -18;
+                    synth.triggerAttackRelease('A5', '0.03', Tone.now());
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease('C5', '0.1', Tone.now());
+                    synth.triggerAttackRelease('E5', '0.1', Tone.now() + 0.1);
+                    synth.triggerAttackRelease('G5', '0.2', Tone.now() + 0.2);
+                }
+            } catch (e) {
+                // Fail silently if audio context is blocked
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        function updateScore(isCorrect, pointsDelta = 10) {
+            const streakEl = document.getElementById('streakCount');
+            const pointsEl = document.getElementById('totalPoints');
+            const streakBadge = document.getElementById('streakBadge');
+
+            if (isCorrect) {
+                streak++;
+                totalPoints += pointsDelta;
+                streakBadge.classList.remove('animate-pop');
+                void streakBadge.offsetWidth; // trigger reflow
+                streakBadge.classList.add('animate-pop');
+                playSoundEffect('correct');
+            } else {
+                streak = 0;
+                playSoundEffect('wrong');
+            }
+
+            streakEl.textContent = streak;
+            pointsEl.textContent = totalPoints;
+        }
+
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'text-indigo-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            activeBtn.classList.add('border-indigo-600', 'text-indigo-600');
+
+            if (tabId === 'spinner') {
+                setTimeout(resizeAndDrawWheel, 20);
+            }
+        }
+
+        // ==========================================
+        // SECTION 1: APRENDER
+        // ==========================================
+        function renderVerbSelector() {
+            const container = document.getElementById('verbSelector');
+            container.innerHTML = VERBS.map(v => {
+                const isActive = v.id === activeVerbId;
+                const badgeColor = v.typeColor === 'emerald' ? 'bg-emerald-500' : (v.typeColor === 'amber' ? 'bg-amber-500' : 'bg-indigo-500');
+                return `
+                    <button onclick="selectVerb('${v.id}')" class="text-left p-3.5 rounded-xl border-2 transition-all ${isActive ? 'border-indigo-600 bg-indigo-50 shadow-sm' : 'border-slate-200 bg-white hover:border-indigo-300'}">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-900 text-base">${v.infinitive}</span>
+                            <span class="w-2.5 h-2.5 rounded-full ${badgeColor}" title="${v.type}"></span>
+                        </div>
+                        <p class="text-xs font-medium ${isActive ? 'text-indigo-700' : 'text-slate-500'} mt-0.5">${v.meaning}</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectVerb(id) {
+            activeVerbId = id;
+            renderVerbSelector();
+            renderVerbDetail();
+        }
+
+        function renderVerbDetail() {
+            const verb = VERBS.find(v => v.id === activeVerbId);
+            const container = document.getElementById('verbDetailCard');
+
+            const badgeClasses = {
+                emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                amber: 'bg-amber-100 text-amber-800 border-amber-200',
+                indigo: 'bg-indigo-100 text-indigo-800 border-indigo-200'
+            }[verb.typeColor];
+
+            const rowsHtml = PRONOUNS.map(p => {
+                const conj = verb.conjugations[p.key];
+                const speakText = p.key === 'er' ? `er ${conj}` : (p.key === 'sie' ? `sie ${conj}` : `${p.key} ${conj}`);
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors border-b border-slate-100 last:border-0">
+                        <td class="py-3.5 px-4 sm:px-6 font-semibold text-slate-800">
+                            ${p.label}
+                            <span class="block text-xs font-normal text-slate-400">${p.es}</span>
+                        </td>
+                        <td class="py-3.5 px-4 sm:px-6 font-extrabold text-indigo-700 text-lg">
+                            ${conj}
+                        </td>
+                        <td class="py-3.5 px-4 sm:px-6 text-right">
+                            <button onclick="speakGerman('${speakText}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-xs font-semibold transition-colors" title="Escuchar pronunciación">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                                </svg>
+                                <span class="hidden sm:inline">Escuchar</span>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const examplesHtml = verb.examples.map(ex => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-slate-900">${ex.de}</p>
+                        <p class="text-sm text-slate-600 mt-0.5">${ex.es}</p>
+                    </div>
+                    <button onclick="speakGerman('${ex.de.replace(/'/g, "\\'")}')" class="shrink-0 p-2 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 text-slate-600 hover:text-indigo-600 transition-colors shadow-sm" title="Escuchar ejemplo">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="p-6 sm:p-8 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">${verb.infinitive}</h3>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${badgeClasses}">${verb.type}</span>
+                        </div>
+                        <p class="text-slate-300 text-lg font-medium mt-1">${verb.meaning}</p>
+                    </div>
+                    <button onclick="speakGerman('${verb.infinitive}')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm flex items-center gap-2 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                        Escuchar infinitivo
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Table -->
+                    <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3 px-4 sm:px-6">Pronombre</th>
+                                    <th class="py-3 px-4 sm:px-6">Conjugación</th>
+                                    <th class="py-3 px-4 sm:px-6 text-right">Audio</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Notes & Examples -->
+                    <div class="lg:col-span-5 p-6 space-y-6 bg-white">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Nota Gramatical</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed bg-amber-50/60 border border-amber-200/70 p-3.5 rounded-xl">${verb.note}</p>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Ejemplos Prácticos</h4>
+                            ${examplesHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // SECTION 2: RULETA INTERACTIVA
+        // ==========================================
+        let wheelAngle = 0;
+        let isSpinning = false;
+        let currentSpinnerChallenge = null;
+
+        function resizeAndDrawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const size = Math.min(rect.width, 340);
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            drawWheel(size);
+        }
+
+        function drawWheel(size) {
+            const canvas = document.getElementById('wheelCanvas');
+            const ctx = canvas.getContext('2d');
+            const center = size / 2;
+            const radius = center - 6;
+            const sliceAngle = (2 * Math.PI) / VERBS.length;
+
+            ctx.clearRect(0, 0, size, size);
+
+            VERBS.forEach((verb, i) => {
+                const startAngle = wheelAngle + i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = verb.colorHex;
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+
+                // Text label
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(startAngle + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px Inter, sans-serif';
+                ctx.fillText(verb.infinitive, radius - 22, 6);
+                ctx.restore();
+            });
+
+            // Outer rim
+            ctx.beginPath();
+            ctx.arc(center, center, radius, 0, 2 * Math.PI);
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#0f172a';
+            ctx.stroke();
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            const spinBtn = document.getElementById('spinBtn');
+            spinBtn.disabled = true;
+            spinBtn.classList.add('opacity-70');
+
+            // Reset challenge UI
+            document.getElementById('spinnerFeedback').classList.add('hidden');
+            document.getElementById('spinnerAnswerInput').value = '';
+            document.getElementById('spinnerAnswerInput').disabled = false;
+            document.getElementById('spinnerCheckBtn').disabled = false;
+
+            const spins = 4 + Math.random() * 3; // 4 to 7 full rotations
+            const targetAngle = wheelAngle + spins * 2 * Math.PI;
+            const duration = 3200;
+            const startTime = performance.now();
+            const startAngle = wheelAngle;
+            let lastTickIndex = -1;
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                const ease = 1 - Math.pow(1 - t, 3);
+                wheelAngle = startAngle + (targetAngle - startAngle) * ease;
+
+                const canvas = document.getElementById('wheelCanvas');
+                const size = canvas.width / (window.devicePixelRatio || 1);
+                drawWheel(size);
+
+                // Tick sound on slice change
+                const normalized = ((wheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+                const sliceAngle = (2 * Math.PI) / VERBS.length;
+                const tickIndex = Math.floor(normalized / sliceAngle);
+                if (tickIndex !== lastTickIndex) {
+                    lastTickIndex = tickIndex;
+                    if (t < 0.96) playSoundEffect('tick');
+                }
+
+                if (t < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    spinBtn.classList.remove('opacity-70');
+                    selectWheelResult();
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function selectWheelResult() {
+            // Pointer is at top (-PI/2)
+            const sliceAngle = (2 * Math.PI) / VERBS.length;
+            const pointerAngle = (3 * Math.PI) / 2;
+            const relativeAngle = ((pointerAngle - wheelAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+            const index = Math.floor(relativeAngle / sliceAngle) % VERBS.length;
+            const selectedVerb = VERBS[index];
+            const selectedPronoun = PRONOUNS[Math.floor(Math.random() * PRONOUNS.length)];
+
+            currentSpinnerChallenge = {
+                verb: selectedVerb,
+                pronoun: selectedPronoun,
+                correctAnswer: selectedVerb.conjugations[selectedPronoun.key]
+            };
+
+            document.getElementById('spinnerIdleState').classList.add('hidden');
+            document.getElementById('spinnerChallengeState').classList.remove('hidden');
+
+            document.getElementById('spinnerPronoun').textContent = selectedPronoun.label;
+            document.getElementById('spinnerPronounEs').textContent = `(${selectedPronoun.es})`;
+            document.getElementById('spinnerVerb').textContent = selectedVerb.infinitive;
+            document.getElementById('spinnerVerbEs').textContent = `(${selectedVerb.meaning})`;
+
+            document.getElementById('spinnerAnswerInput').focus();
+            speakGerman(selectedVerb.infinitive);
+        }
+
+        function speakCurrentSpinnerVerb() {
+            if (currentSpinnerChallenge) {
+                speakGerman(currentSpinnerChallenge.verb.infinitive);
+            }
+        }
+
+        function checkSpinnerAnswer() {
+            if (!currentSpinnerChallenge) return;
+            const input = document.getElementById('spinnerAnswerInput');
+            const userVal = input.value.trim().toLowerCase();
+            if (!userVal) return;
+
+            const correct = currentSpinnerChallenge.correctAnswer.toLowerCase();
+            const feedback = document.getElementById('spinnerFeedback');
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+
+            const fullPhrase = `${currentSpinnerChallenge.pronoun.key === 'er' ? 'er' : (currentSpinnerChallenge.pronoun.key === 'sie' ? 'sie' : currentSpinnerChallenge.pronoun.key)} ${currentSpinnerChallenge.correctAnswer}`;
+
+            if (userVal === correct) {
+                updateScore(true, 15);
+                feedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                feedback.innerHTML = `<strong>¡Excelente! +15 pts</strong> — La forma correcta es <strong>${currentSpinnerChallenge.pronoun.label} ${currentSpinnerChallenge.correctAnswer}</strong>.`;
+                speakGerman(fullPhrase);
+                input.disabled = true;
+                document.getElementById('spinnerCheckBtn').disabled = true;
+            } else {
+                updateScore(false);
+                feedback.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+                feedback.innerHTML = `<strong>Casi...</strong> La respuesta correcta es <strong>${currentSpinnerChallenge.correctAnswer}</strong>. ¡Intenta girar otra vez!`;
+                speakGerman(fullPhrase);
+            }
+        }
+
+        function revealSpinnerAnswer() {
+            if (!currentSpinnerChallenge) return;
+            const feedback = document.getElementById('spinnerFeedback');
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+            feedback.classList.add('bg-slate-100', 'border-slate-300', 'text-slate-800');
+            feedback.innerHTML = `Respuesta: <strong>${currentSpinnerChallenge.pronoun.label} ${currentSpinnerChallenge.correctAnswer}</strong>.`;
+            const fullPhrase = `${currentSpinnerChallenge.pronoun.key} ${currentSpinnerChallenge.correctAnswer}`;
+            speakGerman(fullPhrase);
+        }
+
+        // ==========================================
+        // SECTION 3: QUIZ AL AZAR
+        // ==========================================
+        let selectedQuizLength = 10;
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let quizAnswersLog = [];
+        let quizCurrentCorrectSpeech = '';
+
+        function selectQuizLength(len) {
+            selectedQuizLength = len;
+            document.querySelectorAll('.qlen-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+                btn.classList.add('border-slate-200', 'text-slate-700');
+            });
+            const active = document.getElementById(`qlen-${len}`);
+            active.classList.remove('border-slate-200', 'text-slate-700');
+            active.classList.add('border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+        }
+
+        function generateQuizQuestions(count) {
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                const verb = VERBS[Math.floor(Math.random() * VERBS.length)];
+                const pronoun = PRONOUNS[Math.floor(Math.random() * PRONOUNS.length)];
+                const correctForm = verb.conjugations[pronoun.key];
+                const modeRand = Math.random();
+
+                // Gather distractors from all conjugations of this verb + a few others
+                const uniqueForms = [...new Set(Object.values(verb.conjugations))].filter(f => f !== correctForm);
+                while (uniqueForms.length < 3) {
+                    const randVerb = VERBS[Math.floor(Math.random() * VERBS.length)];
+                    const randForm = Object.values(randVerb.conjugations)[Math.floor(Math.random() * 6)];
+                    if (randForm !== correctForm && !uniqueForms.includes(randForm)) {
+                        uniqueForms.push(randForm);
+                    }
+                }
+                const options = [correctForm, ...uniqueForms.slice(0, 3)].sort(() => Math.random() - 0.5);
+
+                if (modeRand < 0.65) {
+                    // Multiple choice
+                    list.push({
+                        type: 'mc',
+                        typeLabel: 'Opción múltiple',
+                        prompt: `¿Cómo se conjuga "${verb.infinitive}" con "${pronoun.label}"?`,
+                        hint: `${verb.meaning} • ${pronoun.es}`,
+                        correct: correctForm,
+                        options: options,
+                        speech: `${pronoun.key} ${correctForm}`
+                    });
+                } else {
+                    // Write direct
+                    list.push({
+                        type: 'input',
+                        typeLabel: 'Escribir respuesta',
+                        prompt: `Completa: ${pronoun.label} _____ (${verb.infinitive})`,
+                        hint: `Significado: ${verb.meaning} (${verb.type})`,
+                        correct: correctForm,
+                        speech: `${pronoun.key} ${correctForm}`
+                    });
+                }
+            }
+            return list;
+        }
+
+        function startQuiz() {
+            quizQuestions = generateQuizQuestions(selectedQuizLength);
+            currentQuizIndex = 0;
+            quizAnswersLog = [];
+
+            document.getElementById('quizSetup').classList.add('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+            document.getElementById('quizActive').classList.remove('hidden');
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQuizIndex];
+            quizCurrentCorrectSpeech = q.speech;
+
+            document.getElementById('quizCounter').textContent = `Pregunta ${currentQuizIndex + 1} de ${quizQuestions.length}`;
+            document.getElementById('quizTypeBadge').textContent = q.typeLabel;
+            document.getElementById('quizProgressBar').style.width = `${((currentQuizIndex + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quizPrompt').textContent = q.prompt;
+            document.getElementById('quizHint').textContent = q.hint;
+
+            document.getElementById('quizFeedback').classList.add('hidden');
+            document.getElementById('quizNextBtn').classList.add('hidden');
+
+            const optionsArea = document.getElementById('quizOptionsArea');
+            const inputArea = document.getElementById('quizInputArea');
+
+            if (q.type === 'mc') {
+                optionsArea.classList.remove('hidden');
+                inputArea.classList.add('hidden');
+                optionsArea.innerHTML = q.options.map(opt => `
+                    <button onclick="selectQuizOption(this, '${opt}')" class="quiz-opt-btn p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 font-bold text-slate-800 text-lg transition-all text-center">
+                        ${opt}
+                    </button>
+                `).join('');
+            } else {
+                optionsArea.classList.add('hidden');
+                inputArea.classList.remove('hidden');
+                const input = document.getElementById('quizTextInput');
+                input.value = '';
+                input.disabled = false;
+                document.getElementById('quizTextSubmitBtn').disabled = false;
+                setTimeout(() => input.focus(), 50);
+            }
+        }
+
+        function selectQuizOption(btn, chosen) {
+            const q = quizQuestions[currentQuizIndex];
+            const isCorrect = chosen === q.correct;
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent.trim() === q.correct) {
+                    b.classList.remove('border-slate-200');
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                }
+            });
+
+            if (!isCorrect) {
+                btn.classList.remove('border-slate-200');
+                btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+            }
+
+            finalizeQuizAnswer(isCorrect, chosen);
+        }
+
+        function submitQuizTextAnswer() {
+            const input = document.getElementById('quizTextInput');
+            const val = input.value.trim().toLowerCase();
+            if (!val) return;
+            const q = quizQuestions[currentQuizIndex];
+            const isCorrect = val === q.correct.toLowerCase();
+
+            input.disabled = true;
+            document.getElementById('quizTextSubmitBtn').disabled = true;
+            finalizeQuizAnswer(isCorrect, input.value.trim());
+        }
+
+        function finalizeQuizAnswer(isCorrect, userAnswer) {
+            const q = quizQuestions[currentQuizIndex];
+            updateScore(isCorrect, 10);
+            quizAnswersLog.push({
+                prompt: q.prompt,
+                userAnswer,
+                correct: q.correct,
+                isCorrect
+            });
+
+            const feedback = document.getElementById('quizFeedback');
+            const feedbackText = document.getElementById('quizFeedbackText');
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+
+            if (isCorrect) {
+                feedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                feedbackText.innerHTML = `<strong>¡Correcto!</strong> Bien hecho.`;
+            } else {
+                feedback.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+                feedbackText.innerHTML = `<strong>Incorrecto.</strong> La respuesta correcta era <strong>${q.correct}</strong>.`;
+            }
+
+            const nextBtn = document.getElementById('quizNextBtn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = (currentQuizIndex === quizQuestions.length - 1) ? 'Ver Resultados →' : 'Siguiente Pregunta →';
+        }
+
+        function speakQuizCorrect() {
+            if (quizCurrentCorrectSpeech) speakGerman(quizCurrentCorrectSpeech);
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quizActive').classList.add('hidden');
+            document.getElementById('quizResults').classList.remove('hidden');
+
+            const correctCount = quizAnswersLog.filter(a => a.isCorrect).length;
+            const wrongCount = quizAnswersLog.length - correctCount;
+            const percent = Math.round((correctCount / quizAnswersLog.length) * 100);
+
+            document.getElementById('quizScorePercent').textContent = `${percent}%`;
+            document.getElementById('quizCorrectCount').textContent = correctCount;
+            document.getElementById('quizWrongCount').textContent = wrongCount;
+
+            if (percent >= 80) {
+                document.getElementById('quizResultEmoji').textContent = '🏆';
+                document.getElementById('quizResultMessage').textContent = '¡Fantástico! Dominas muy bien estos verbos en alemán.';
+                playSoundEffect('win');
+            } else if (percent >= 50) {
+                document.getElementById('quizResultEmoji').textContent = '👍';
+                document.getElementById('quizResultMessage').textContent = '¡Buen trabajo! Sigue practicando un poco más para alcanzar la perfección.';
+            } else {
+                document.getElementById('quizResultEmoji').textContent = '💪';
+                document.getElementById('quizResultMessage').textContent = 'No te desanimes, repasa las tablas e inténtalo de nuevo.';
+            }
+
+            document.getElementById('quizSummaryList').innerHTML = quizAnswersLog.map(item => `
+                <div class="p-3.5 flex items-center justify-between gap-4 text-sm ${item.isCorrect ? 'bg-white' : 'bg-rose-50/40'}">
+                    <div>
+                        <p class="font-medium text-slate-800">${item.prompt}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Tu respuesta: <span class="font-semibold ${item.isCorrect ? 'text-emerald-700' : 'text-rose-700 line-through'}">${item.userAnswer}</span>
+                            ${!item.isCorrect ? ` • Correcta: <span class="font-bold text-emerald-700">${item.correct}</span>` : ''}
+                        </p>
+                    </div>
+                    <span class="text-lg shrink-0">${item.isCorrect ? '✅' : '❌'}</span>
+                </div>
+            `).join('');
+        }
+
+        function resetQuiz() {
+            document.getElementById('quizResults').classList.add('hidden');
+            document.getElementById('quizSetup').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('section-spinner').classList.contains('hidden')) {
+                resizeAndDrawWheel();
+            }
+        });
+
+        window.onload = function() {
+            renderVerbSelector();
+            renderVerbDetail();
+            resizeAndDrawWheel();
+        };
+    </script>
+</body>
+</html>
